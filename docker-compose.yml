@@ -1,0 +1,26 @@
+# The Myna relay with Docker. Put your devices' keys in a file named .env next to this one:
+#
+#   MYNA_RELAY_ALLOW=<key> <key>
+#
+# then run "docker compose up -d" and "docker compose logs relay" for the line to paste in Myna.
+# The relay's key lives in the volume "relay": keep it, and the line stays the same.
+services:
+  relay:
+    image: ghcr.io/ciranda-dev/myna-relay:latest
+    build: .
+    restart: unless-stopped
+    environment:
+      MYNA_RELAY_ALLOW: ${MYNA_RELAY_ALLOW:-}
+      MYNA_RELAY_HOST: ${MYNA_RELAY_HOST:-}
+      MYNA_RELAY_PORT: ${MYNA_RELAY_PORT:-443}
+    ports:
+      - "${MYNA_RELAY_PORT:-443}:${MYNA_RELAY_PORT:-443}/udp"
+    volumes:
+      - relay:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 720m
+
+volumes:
+  relay:
