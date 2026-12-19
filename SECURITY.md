@@ -5,9 +5,12 @@
 Please do not report security vulnerabilities in public issues, pull
 requests or discussions.
 
-Report them privately through GitHub:
-[open a private security advisory](https://github.com/ciranda-dev/myna-relay/security/advisories/new)
-(Security tab, "Report a vulnerability"). Only the maintainers can see it.
+Report them privately, in either of two ways:
+
+- through GitHub:
+  [open a private security advisory](https://github.com/ciranda-dev/myna-relay/security/advisories/new)
+  (Security tab, "Report a vulnerability"). Only the maintainers can see it; or
+- by email to hello@ciranda.dev.
 
 Include a description of the issue, the affected version and, if possible,
 steps to reproduce it. A vulnerability in the relay itself belongs to

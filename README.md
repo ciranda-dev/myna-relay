@@ -114,9 +114,13 @@ test/run.sh            # end to end in Docker: Debian, Ubuntu, Fedora and Docker
 
 `test/run.sh` runs `install.sh` in systemd containers, then connects two [kolo-swarm](https://github.com/ciranda-dev/kolo-swarm) nodes that cannot reach each other directly through the relay, and checks that a key not on the list is refused; then the same with the Docker image.
 
+## Help
+
+For help or a question, write to support@ciranda.dev. For a bug or an idea, open an issue. For a security problem, see [SECURITY.md](SECURITY.md).
+
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). kolo-node, which this installs, is MIT or Apache-2.0. "Myna" and its logo are trademarks of Ciranda.
+[AGPL-3.0-only](LICENSE). kolo-node, which this installs, is MIT or Apache-2.0. The Capy and Myna names and logos are Ciranda's ([TRADEMARKS.md](TRADEMARKS.md)): a fork must use its own. Contributions are accepted under the [CLA](CLA.md).
 
 ---
 
