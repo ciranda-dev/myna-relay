@@ -14,8 +14,8 @@
 #   4. lets only your devices' keys use the relay; the relay makes its own key once and keeps it.
 #   5. prints the line to paste in Myna, in Settings > Devices > Add your relay.
 #
-# Your devices' keys: in Myna, Settings > Devices > Show your devices' keys. Give them here as arguments
-# (curl ... | sudo bash -s -- KEY KEY), or paste them when asked.
+# Your devices' keys: run "myna relay show" on a computer that has your Myna account ("myna-app.myna relay show"
+# from the snap). Give them here as arguments (curl ... | sudo bash -s -- KEY KEY), or paste them when asked.
 # Settings go after sudo, which drops the environment: curl ... | sudo MYNA_RELAY_PORT=7448 bash -s -- KEY
 #   MYNA_RELAY_ALLOW  device keys, separated by spaces or commas
 #   MYNA_RELAY_HOST   the address or DNS name in the line for Myna (found by itself otherwise)
@@ -58,7 +58,8 @@ myna-relay: a relay for your own Myna devices
   myna-relay update              install the latest version of this script and the relay
   myna-relay uninstall [--purge] remove it; --purge also deletes its key and device list
 
-A key is 64 hex characters: in Myna, Settings > Devices > Show your devices' keys.
+A key is 64 hex characters. To list your devices' keys, run on a computer that has your Myna account:
+  myna relay show                (from the snap: myna-app.myna relay show)
 EOF
 }
 
@@ -399,7 +400,8 @@ restart_relay() {
 ask_keys() {
 	{ : </dev/tty; } 2>/dev/null || return 0
 	say "Paste your devices' keys, one per line, then an empty line."
-	say "In Myna: Settings > Devices > Show your devices' keys."
+	say "To list them, run on a computer that has your Myna account: myna relay show"
+	say "(from the snap: myna-app.myna relay show)"
 	local line k given
 	while IFS= read -r line </dev/tty; do
 		[[ -z ${line//[[:space:],]/} ]] && break
@@ -443,7 +445,11 @@ cmd_install() {
 		cat <<EOF
 
 The relay is installed but waits for your devices' keys: it only lets your own devices in.
-In Myna, open Settings > Devices > Show your devices' keys, and for each key run:
+To list them, run on a computer that has your Myna account:
+
+    myna relay show        (from the snap: myna-app.myna relay show)
+
+Then, here on the server, for each key run:
 
     sudo myna-relay allow KEY
 

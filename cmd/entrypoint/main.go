@@ -41,7 +41,7 @@ func main() {
 func run() int {
 	keys, err := parseKeys(os.Getenv("MYNA_RELAY_ALLOW"))
 	if err == nil && len(keys) == 0 {
-		err = errors.New("MYNA_RELAY_ALLOW is empty: put your devices' keys in it (in Myna, Settings > Devices > Show your devices' keys); the relay lets only your own devices in")
+		err = errors.New("MYNA_RELAY_ALLOW is empty: put your devices' keys in it (\"myna relay show\" lists them, \"myna-app.myna relay show\" from the snap); the relay lets only your own devices in")
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "myna-relay:", err)
