@@ -17,7 +17,7 @@ A relay is a server with a public address that passes the encrypted traffic betw
 
 - A small Linux server with a public IPv4 address. The cheapest plan of most providers is enough: 1 GB of memory, about $4 to $5 a month. The relay itself uses little; up to 6 of your devices can use it, 4 pairs at a time.
 - For the one-command install: Debian, Ubuntu or Fedora with systemd, on x86_64 or ARM64 (tested on Debian 13, Ubuntu 24.04 and Fedora 43). For Docker: any server with Docker and Docker Compose.
-- Your devices' keys. In Myna, open **Settings > Devices > Show your devices' keys**. Each key is 64 characters, one per device. Only these devices may use the relay.
+- Your devices' keys. On a computer that has your Myna account, run `myna relay show` in a terminal (`myna-app.myna relay show` if you installed the snap). It lists one key of 64 characters per device. Only these devices may use the relay. Myna's window shows the same keys, in **Settings > Devices > Show your devices' keys**, but in Myna 0.1.0 only once a relay is saved.
 
 ## Install with one command
 
